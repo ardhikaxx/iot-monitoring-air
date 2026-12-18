@@ -1,0 +1,83 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "controls": {
+      ".read": true,
+      ".write": true,
+      "pump1": {
+        ".validate": "newData.isBoolean()"
+      },
+      "pump2": {
+        ".validate": "newData.isBoolean()"
+      },
+      "uv": {
+        ".validate": "newData.isBoolean()"
+      }
+    },
+
+    "device": {
+      ".read": true,
+      ".write": true
+    },
+
+    "sensors": {
+      ".read": true,
+      ".write": true,
+      "inlet": {
+        "turbidity": { ".validate": "newData.isNumber()" },
+        "turbidityVoltage": { ".validate": "newData.isNumber()" },
+        "ph": { ".validate": "newData.isNumber()" },
+        "phVoltage": { ".validate": "newData.isNumber()" },
+        "temperature": { ".validate": "newData.isNumber()" },
+        "flowRate": { ".validate": "newData.isNumber()" },
+        "totalVolume": { ".validate": "newData.isNumber()" },
+        "turbidityStatus": { ".validate": "newData.isString()" },
+        "phStatus": { ".validate": "newData.isString()" },
+        "temperatureStatus": { ".validate": "newData.isString()" },
+        "flowStatus": { ".validate": "newData.isString()" }
+      },
+      "outlet": {
+        "turbidity": { ".validate": "newData.isNumber()" },
+        "turbidityVoltage": { ".validate": "newData.isNumber()" },
+        "ph": { ".validate": "newData.isNumber()" },
+        "phVoltage": { ".validate": "newData.isNumber()" },
+        "temperature": { ".validate": "newData.isNumber()" },
+        "turbidityStatus": { ".validate": "newData.isString()" },
+        "phStatus": { ".validate": "newData.isString()" },
+        "temperatureStatus": { ".validate": "newData.isString()" }
+      },
+      "lastUpdate": {
+        ".validate": "newData.isNumber()"
+      }
+    },
+
+    "history": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["timestamp"]
+    },
+
+    "wifiConfig": {
+      ".read": true,
+      ".write": true,
+      "scanRequest": {
+        ".validate": "newData.isBoolean()"
+      },
+      "resetRequest": {
+        ".validate": "newData.isBoolean()"
+      }
+    },
+
+    "wifiScan": {
+      ".read": true,
+      ".write": true
+    },
+
+    "wifiStatus": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
